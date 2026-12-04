@@ -1,0 +1,44 @@
+name: Update data and deploy
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'   # refresh the football data every 30 minutes
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build the site folder
+        run: |
+          mkdir -p dist/data
+          cp index.html dist/
+          touch dist/.nojekyll
+      - name: Fetch football data
+        env:
+          FD_KEY: ${{ secrets.FD_KEY }}
+        run: node scripts/update-data.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
