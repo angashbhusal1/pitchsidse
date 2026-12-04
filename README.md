@@ -8,7 +8,7 @@ No build step, no dependencies. Open `index.html` and it runs.
 
 - **Feed:** posts, football-shaped likes, a sliding comments page, sharing posts with friends, and hashtags
 - **Stories:** text stories that disappear after 24 hours, with timestamps
-- **Live:** simulated live match cards with reactions, and confetti when the team you follow scores
+- **Matches:** upcoming fixtures grouped by day, a LIVE badge only when the data says a match is in play, and confetti when the team you follow scores
 - **Tables:** Premier League, La Liga and Serie A standings
 - **Transfers:** official and agreed deals only (rumours excluded)
 - **News:** results, previews and transfer stories
@@ -71,7 +71,7 @@ What you get: Premier League, La Liga and Serie A tables, this week's matches (t
 
 Free-tier limits to be aware of:
 
-- 12 competitions only, 10 requests/minute, and scores are delayed. Real-time live scores are not included, so the Live tab stays a labelled demo.
+- 12 competitions only, 10 requests/minute, and scores are delayed. A match shows LIVE only when the latest data refresh says it is in play, and the data refreshes every 30 minutes, so live scores and followed-team confetti can lag. Real-time scores need a paid plan.
 - The free tier is meant for personal and learning projects. Check football-data.org's terms before adding ads or charging anyone.
 - Keep the "Data: football-data.org" credit that the site shows.
 - GitHub pauses scheduled workflows after about 60 days without repo activity. If that happens, press **Run workflow** again.
