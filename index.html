@@ -224,6 +224,13 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .csi{border-top:0;margin-top:0;padding:10px 0;border-bottom:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
+ <script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+  window.supabase = createClient(
+    'https://cxgnxexopawoqwxrnsop.supabase.co/rest/v1/',
+    'sb_publishable_wk0RfhTDkMTY0kxHkaPwVg_MaQEP6qj'
+  )
+</script>
 </head>
 <body>
 <div class="ticker"><div id="tk"></div></div>
