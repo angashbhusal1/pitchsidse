@@ -1,0 +1,11 @@
+{
+  "news": [
+    {"c":"Results","t":"Barcelona beat Atlético 2–1","b":"Barça now lead La Liga by 6 points.","d":"Wed 2 Dec","s":"Match data"}
+  ],
+  "fixtures": [
+    {"h":"ARS","a":"MCI","ko":"2026-12-06T16:30:00Z","lg":"Premier League","p":[48.6,26.8,24.6]}
+  ],
+  "tables": {
+    "Premier League": [["ARS",15,12,2,1,38],["MCI",15,11,3,1,36]]
+  }
+}
