@@ -639,7 +639,17 @@ async function loadData(){try{
  const tn=document.querySelector('#v-tables > p.mute');if(tn)tn.textContent='Live data from football-data.org, updated '+new Date(st.updated).toLocaleString()+'. Green = top 4, red = bottom 3.';
  const sp=$('#stamp');if(sp)sp.textContent='Pitchside · Data: football-data.org · updated '+new Date(st.updated).toLocaleString();
 }catch(e){/* no data files here (for example when opened as a plain file): keep the snapshot */}}
-loadData();setInterval(loadData,12e4);
+const DATA_URL = 'https://angashbhusal1.github.io/pitchside/data.json';
+async function loadData() {
+  try {
+    const d = await fetch(DATA_URL + '?t=' + Date.now()).then(r => r.json());
+    if (d.news) { NW = d.news; renderNews(); }
+    if (d.fixtures) { FIXT = d.fixtures.map(x => ({id:x.h+x.a+x.ko, h:x.h, a:x.a, ko:x.ko, lg:x.lg, p:x.p, st:'scheduled', score:null})); renderFx(); }
+    if (d.tables) { L = d.tables; renderTable(); }
+  } catch(e) { console.warn('using defaults', e); }
+}
+loadData();
+setInterval(loadData, 30000);  // refresh every 30 seconds
 renderTR();renderPosts();renderFx();renderTable();go('feed');reveal();renderLB();renderStories();setInterval(()=>{if(!$('#ov').classList.contains('on'))renderStories()},6e4);
 </script>
 </body>
